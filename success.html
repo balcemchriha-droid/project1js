@@ -1,0 +1,90 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة المستخدم</title>
+</head>
+<body>
+    <div class="box">
+    <div class="box-item">
+       <p id = "id"></p>
+       <p id="email"></p>
+       <p>عرض مبسط للمستخدم - الاسم و البريد الالكتروني فقط</p>
+    </div>
+    <div class="avatar" id="avatar">BC</div>
+    </div>
+    <script>
+        let email = localStorage.getItem("email");
+        let id = localStorage.getItem("id");
+        document.getElementById("email").textContent = "Email: " + email;
+        document.getElementById("id").textContent = "ID: " + id;
+        let initials = (email || "BC").substring(0, 2).toUpperCase();
+        document.getElementById("avatar").textContent = initials;
+    </script>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: rgb(18, 18, 77);
+            font-family: Arial,sans-serif;
+        }
+        .box {
+            background-color: navy;
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(255,255, 255, 0.07);
+            align-items: center;
+            font-family: Arial;
+            display: flex;
+            flex-direction: row;
+            color: white;
+            text-align: end;
+            cursor: pointer;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .box :hover{
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .box-item{
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1px;
+            text-align: right;
+        }
+        #email{
+            font-size: 14px;
+            color: #c0cce8;
+        }
+        #id{
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #fff;
+            font-size: 18px;
+        }
+        .avatar{
+            background-color: #5b8dee;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+    </style>
+</body>
+</html>
